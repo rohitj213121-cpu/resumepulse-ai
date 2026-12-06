@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ResumePulse AI</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--b:#1D4ED8;--g:#10B981;--r:#e11d48;--a:#f59e0b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--card:#131c2e;--tx:#e2e8f0;--mu:#94a3b8;--bd:#25324a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1220;--card:#131c2e;--tx:#e2e8f0;--mu:#94a3b8;--bd:#25324a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 12px}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sp{flex:1}
+.logo{font-size:16px}.logo span{color:var(--b)}.pro{background:var(--g);color:#fff;font-size:10px;padding:1px 7px;border-radius:9px;font-style:normal;font-weight:700}
+input,textarea,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px;width:100%}
+select{width:auto;max-width:112px;padding:5px}textarea{resize:vertical;font-size:13px}label{display:block;font-weight:600;margin-top:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px}
+.blue{background:var(--b)!important;color:#fff!important;border-color:var(--b)!important}.green{background:var(--g)!important;color:#fff!important;border-color:var(--g)!important}
+.big{width:100%;margin-top:8px;padding:13px;font-weight:700}.on{background:var(--b)!important;color:#fff!important;border-color:var(--b)!important}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.pills button{border-radius:99px;white-space:nowrap;padding:5px 12px;font-size:13px}
+main{max-width:1000px;margin:auto;padding:12px}h1{font-size:24px;margin:6px 0}h3{margin:4px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}.mu,small{color:var(--mu)}
+.g{color:var(--g)}.r{color:var(--r)}.a{color:var(--a)}.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--bd);margin:2px}
+.badge.g{background:#10B98122;border-color:var(--g)}.badge.r{background:#e11d4822}.badge.a{background:#f59e0b22}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1}.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.up{display:inline-block;color:var(--b);font-weight:600;cursor:pointer}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;animation:bw 1s}
+@keyframes bw{from{width:0}}@keyframes rg{from{stroke-dasharray:0 327}}.rg{animation:rg 1s}
+.ban{background:linear-gradient(90deg,#1D4ED8,#10B981);color:#fff;border-radius:14px;padding:12px;margin:10px 0}.ban button{margin-top:6px;color:#0f172a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}.box b{font-size:26px}
+.step{padding:8px;border-radius:10px;border:1px dashed var(--bd);margin:4px 0;opacity:.45;transition:.4s}.step.on2{opacity:1;border-color:var(--g);background:#10B98118}
+.gap{border-left:3px solid var(--r);padding:6px 10px;margin:8px 0;background:var(--bg);border-radius:0 10px 10px 0}
+.imp{background:#10B98115;border:1px solid var(--g);border-radius:12px;padding:10px;margin-top:8px;white-space:pre-wrap}
+.grid{display:grid;gap:10px}@media(min-width:800px){.grid{grid-template-columns:380px 1fr}}
+.sw{width:30px;height:30px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1px var(--bd)}.sw.sel{box-shadow:0 0 0 3px var(--b)}
+.tc{display:block;width:100%;text-align:left;margin:4px 0}pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:10px;border-radius:10px;max-height:50vh;overflow:auto}
+nav#bot{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav#bot button{flex:1;border:0;border-radius:0;background:none;font-size:11px;padding:8px 2px}nav#bot button.on{background:none!important;color:var(--b)!important;font-weight:700}
+.bd{background:var(--g);color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-style:normal;margin-left:3px}
+#help{position:fixed;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:25;border-radius:99px;background:var(--g);color:#fff;border:0;padding:10px 16px;font-weight:700;box-shadow:0 4px 14px #0004}
+#chat{position:fixed;right:8px;left:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:380px;margin-left:auto;z-index:40;background:var(--card);border:1px solid var(--bd);border-radius:16px;display:flex;flex-direction:column;height:min(70vh,520px);box-shadow:0 8px 30px #0006}
+#chat[hidden],[hidden]{display:none!important}#chat header{position:static;border-radius:16px 16px 0 0;background:var(--b);color:#fff}
+#log{flex:1;overflow:auto;padding:10px}.msg{max-width:85%;padding:8px 10px;border-radius:12px;margin:4px 0;white-space:pre-wrap}.msg.u{background:var(--b);color:#fff;margin-left:auto}.msg.t{background:var(--bg);border:1px solid var(--bd)}
+#mod{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}#mod>div{background:var(--card);border-radius:16px;padding:16px;max-width:560px;width:100%;max-height:85vh;overflow:auto}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:130px;background:#0f172a;color:#fff;padding:8px 14px;border-radius:99px;z-index:60;font-size:13px;max-width:90vw}
+.rev{display:grid;gap:8px;margin:10px 0}@media(min-width:700px){.rev{grid-template-columns:repeat(3,1fr)}}footer{text-align:center;padding:10px 12px;max-width:1000px;margin:auto}
+.sheet{background:#fff;color:#111;width:100%;max-width:794px;margin:auto;padding:5% 6%;font-size:clamp(7.5px,2.5vw,11.5px);line-height:1.4;box-shadow:0 2px 14px #0003;min-height:60vw;border-radius:4px}
+.sheet h1{font-size:2.2em;margin:0}.sheet h4{margin:1em 0 .4em;font-size:1.05em;text-transform:uppercase;letter-spacing:.06em}.sheet p{margin:.2em 0}.sheet ul{margin:.2em 0;padding-left:1.3em}.sheet .t{opacity:.8}
+.hu{border-bottom:1.5px solid;padding-bottom:2px}.hb{border-left:.3em solid;padding-left:.5em}.c{text-align:center}.d{padding:1em;margin:-5% -6% 0;color:#fff}
+@media print{@page{size:A4;margin:0}body *{visibility:hidden}.sheet,.sheet *{visibility:visible}.sheet{position:absolute;left:0;top:0;width:210mm;max-width:none;font-size:11pt;box-shadow:none;padding:14mm}}
+body,button,input,textarea,select{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
+.card{box-shadow:0 1px 2px #0f172a0d,0 8px 24px #0f172a10;transition:box-shadow .2s}button{transition:transform .15s,box-shadow .15s,background .2s}button:active{transform:scale(.97)}.blue,.green{box-shadow:0 4px 14px #1d4ed82e}
+main>section{animation:fi .3s}.star{font-size:30px;line-height:1;padding:2px 4px;border:0;background:none;color:var(--bd);cursor:pointer;transition:transform .15s,color .15s;box-shadow:none}.star:hover{transform:scale(1.2)}#rl,#rf{text-align:left}@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.dz{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border:2px dashed var(--bd);border-radius:16px;padding:18px;cursor:pointer;transition:.2s;background:var(--bg);margin:8px 0}.dz:hover,.dz.hot{border-color:var(--b);background:#1D4ED811}.di{font-size:26px}
+.ok,.warn{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px}.ok{background:#10B98120;border:1px solid var(--g)}.warn{background:#f59e0b20;border:1px solid var(--a)}
+@media(max-width:430px){main{padding:10px}h1{font-size:21px}.logo{font-size:14px}.acts button{font-size:12.5px;padding:8px 6px}#lg{font-size:0;padding:8px 10px}#lg::before{content:'👤';font-size:14px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>@media print{:root{padding:0!important}html,body{background:#fff!important;padding:0!important}header,nav,footer,aside,#mod,#toast,button,.card,.grid>div:first-child{display:none!important}body::before{display:none}body *{visibility:visible!important}.grid{display:block!important}main{padding:0!important;max-width:none!important}.sheet{position:static!important;margin:0!important;width:210mm!important;max-width:none!important;box-shadow:none!important;font-size:11pt!important;padding:12mm!important;min-height:0!important;border-radius:0!important}.sheet .d{margin:0 0 .6em!important}}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script></head><body>
+<header><div class="row"><b class="logo">Resume<span>Pulse</span> AI</b><i class="pro">Pro</i><span class="sp"></span>
+<select id="lang" aria-label="Language"><option value="Auto-Detect">Auto-Detect<option value="English" selected>English<option value="Hindi">Hindi (हिन्दी)<option value="Spanish">Spanish (Español)<option value="French">French (Français)<option value="German">German (Deutsch)</select>
+<button data-a="theme" aria-label="Dark/Light">🌓</button><button data-a="login" id="lg">👤 Demo</button><button class="blue" data-a="pdf">PDF</button></div>
+<div class="pills" id="top"></div></header>
+<main>
+<section id="p-scan"><h1>ATS Checker &amp; Deep Analysis</h1><p class="mu">Instant 0–100 ATS scoring plus a point-to-point diagnostic report. Everything runs in your browser — nothing is uploaded.</p>
+<div class="seg"><button data-a="mode" data-v="corp" class="on">Corporate Resume</button><button data-a="mode" data-v="ac">Academic CV</button></div>
+<div class="acts"><button data-a="sample">Load Sample Resume</button><button data-a="samplecv">Load Sample CV</button><button data-a="autoq">✨ Auto AI Resume</button><button data-a="clear">Clear</button></div>
+<div class="card"><div class="row"><b>Resume</b><span class="sp"></span><small id="wc">0 words</small></div>
+<div id="dz1"></div>
+<textarea id="ta" rows="12" placeholder="Paste your resume text here…"></textarea>
+<label>Target Job Description <small>(optional, for keyword gap matching)</small></label><textarea id="jd" rows="5" placeholder="Paste the job description…"></textarea></div>
+<button class="big blue" data-a="score">🚀 Get ATS Score &amp; Point-to-Point Analysis</button><button class="big green" data-a="gen">⚡ Generate 100% ATS Resume</button></section>
+<section id="p-audit" hidden></section><section id="p-auto" hidden></section><section id="p-builder" hidden></section><section id="p-tpl" hidden></section>
+</main>
+<footer><h3>Rate Your Experience &amp; Beta Reviews</h3><div class="card" id="rf"></div><div class="rev" id="rl"></div><div class="rev" id="oldrev" hidden>
+<div class="card">⭐⭐⭐⭐⭐<p>“Showed me exactly which bullets had no numbers. Fixed them in minutes.”</p><small>Priya S. • Product Analyst, Bengaluru</small></div>
+<div class="card">⭐⭐⭐⭐⭐<p>“The keyword gap check against the JD is brilliant. Got two interview calls.”</p><small>Rahul V. • Operations Executive, Delhi</small></div>
+<div class="card">⭐⭐⭐⭐⭐<p>“Clean A4 templates, and the PDF came out perfectly on my phone.”</p><small>Sneha K. • Software Engineer, Pune</small></div></div>
+<small>© 2026 ResumePulse AI • Core ATS Scoring Always Free</small></footer>
+<nav id="bot"></nav>
+<button id="help" data-a="chat">💬 Need Help</button>
+<aside id="chat" hidden><header><div class="row"><b>Trisha • ResumePulse Career Specialist</b><span class="sp"></span><button data-a="chat" style="padding:2px 8px">✕</button></div><small style="color:#dbeafe">● Online • Replies in any language</small></header>
+<div id="log"></div><div class="pills" id="chips"></div><div class="row" style="padding:8px"><input id="q" placeholder="Ask Trisha…" style="flex:1;width:auto"><button class="blue" data-a="send">Send</button></div></aside>
+<div id="mod" hidden><div id="mb"></div></div><div id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STR=/^(led|built|designed|deployed|developed|launched|drove|delivered|managed|architected|optimi[sz]ed|reduced|increased|improved|spearheaded|created|implemented|automated|scaled|owned|mentored|negotiated|generated|streamlined|published|secured|authored|supervised|taught|presented|analy[sz]ed|engineered|established|achieved|onboarded|facilitated|executed|supported|collaborated|coordinated|resolved|trained|won|awarded|conducted|researched|cut)\b/i;
+const WEAK=[[/^(responsible for|in charge of|tasked with)\s+/i,'Managed '],[/^(worked on|worked with|working on)\s+/i,'Delivered '],[/^(helped|assisted|helping)( with| in| to)?\s+/i,'Drove '],[/^(handled|involved in|participated in)\s+/i,'Executed ']];
+const STOP=new Set('the and for with you our are will have this that from your their about work team role experience ability years strong including such other using into more must able also who has can all any may need looking plus'.split(' '));
+const DK={corp:['python','sql','stakeholder','roadmap','kpi','automation','analytics','cross-functional','api','cloud'],ac:['publications','grant','peer-reviewed','orcid','research','teaching','conference','citations','supervision','funding']};
+const MET=[', improving efficiency by 25%',', cutting turnaround time by 30%',', serving 10,000+ users',', saving $50K annually',', lifting conversion by 18%'];
+const T=[["Harvard Classic","Executive & General Corporate","Georgia,serif","c","u"],["Silicon Valley Tech","Engineering, Product & Data","system-ui,sans-serif","l","b"],["Wall Street Finance","Finance, Consulting & Banking","'Times New Roman',serif","c","p"],["Modern Executive","Managers, Directors & VP","system-ui,sans-serif","d","u"],["Minimalist Nordic","Design, Marketing & Operations","'Helvetica Neue',Arial,sans-serif","l","p"],["Fresher & Graduate Pro","0–2 Yrs, Interns & Graduates","system-ui,sans-serif","d","b"],["Academic & Research CV","PhD, Faculty & Research Grants","Georgia,serif","l","u"],["Federal & Government Standard","Public Sector, Policy & Healthcare","Arial,sans-serif","c","b"]];
+const COLS=[['Charcoal Black','#1f2937'],['Deep Indigo','#4338ca'],['Emerald Green','#059669'],['Royal Blue','#1D4ED8'],['Crimson Burgundy','#9f1239']];
+const F=[['name','Full Name'],['title','Headline / Title'],['email','Email'],['phone','Phone'],['loc','Location'],['li','LinkedIn / Scholar URL'],['gh','GitHub / Portfolio URL'],['orcid','ORCID ID']];
+const SM={summary:/^(professional )?(summary|profile|objective|about)$/i,exp:/^(work |professional |research |teaching )?(experience|employment)$/i,edu:/^education$/i,skills:/^(technical |core )?skills$/i,proj:/^projects?$/i,cert:/^(certifications?|publications?|awards|grants?|research interests|honou?rs)$/i};
+const NAV=[['scan','🔍','Scan'],['audit','📊','Deep Audit'],['auto','✨','Auto AI'],['builder','📄','Builder'],['tpl','🎨','Templates']];
+const SAMPLE=`Aarav Mehta
+Forward Deployed AI Engineer
+aarav.mehta@gmail.com | +91 98765 43210 | Bengaluru, India | linkedin.com/in/aaravmehta | github.com/aaravmehta
+
+SUMMARY
+Engineer with experience deploying LLM solutions for enterprise clients. Responsible for working with customers and engineering teams.
+
+EXPERIENCE
+Forward Deployed Engineer | Nimbus AI | 2022 – Present
+- Responsible for deploying LLM copilots at banking clients
+- Worked on RAG pipelines using Python and vector databases
+- Helped customers integrate APIs into their workflows
+- Built evaluation dashboards that cut model regressions by 35%
+Software Engineer | Corefin Labs | 2019 – 2022
+- Handled backend services for a payments platform
+- Assisted with migrating a monolith to microservices
+
+EDUCATION
+B.Tech Computer Science | VIT Vellore | 2015 – 2019
+
+SKILLS
+Python, SQL, AWS, Docker, LLMs, Prompt Engineering
+
+PROJECTS
+Support Copilot | GitHub
+- Worked on a retrieval chatbot for internal documentation
+
+CERTIFICATIONS
+AWS Certified Solutions Architect – Associate`;
+const SJD=`Forward Deployed AI Engineer. Deploy LLM and agentic solutions at enterprise customers. Strong Python, RAG, vector databases, evaluation, Kubernetes, stakeholder management, API integration, cross-functional collaboration, customer success and observability.`;
+const SCV=`Dr. Ananya Rao
+Assistant Professor, Computational Biology
+ananya.rao@iisc.ac.in | +91 90000 12345 | Bengaluru, India | ORCID 0000-0002-1825-0097
+
+SUMMARY
+Computational biologist working on genomics and machine learning for rare disease research.
+
+EXPERIENCE
+Assistant Professor | Indian Institute of Science | 2021 – Present
+- Supervised 6 PhD students and 4 MSc theses
+- Secured funding of INR 1.8 Cr as principal investigator
+- Taught a graduate genomics course to 80+ students per year
+- Helped organise the annual national bioinformatics conference
+
+EDUCATION
+PhD Computational Biology | IISc | 2016 – 2020
+
+SKILLS
+Python, R, genomics, statistics, grant writing
+
+PUBLICATIONS
+- 24 peer-reviewed publications, h-index 11
+- Presented at 12 international conferences`;
+let B,A=null,S={tab:'scan',mode:'corp',tpl:0,col:'#1D4ED8',sec:'info',rw:null,ap:null,fx:null,orig:null},ta,jd,tt;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)};
+const bullets=t=>t.split('\n').map(l=>l.trim()).filter(l=>/^[-•*–]\s+/.test(l)).map(l=>l.replace(/^[-•*–]\s+/,''));
+function jdKw(j,m){const c={};(j.toLowerCase().match(/[a-z][a-z+#.\-]{3,}/g)||[]).filter(x=>!STOP.has(x)).forEach(x=>c[x]=(c[x]||0)+1);const k=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,14);return k.length>=4?k:DK[m]}
+function an(t,j,m){const low=t.toLowerCase(),bl=bullets(t),wc=(t.match(/\S+/g)||[]).length,n=bl.length||1,h=r=>r.test(t)?1:0;
+const fmt=Math.min(100,30+15*h(/[\w.+-]+@[\w-]+\.\w+/)+10*h(/\+?\d[\d\s-]{8,}/)+15*h(/^(work |research )?(experience|employment)/im)+10*h(/^education/im)+10*h(/^(technical )?skills/im)+10*(bl.length>=3?1:0)+(m=='ac'&&/orcid/i.test(t)?5:0));
+const imp=bl.length?Math.min(100,Math.round(bl.filter(b=>/\d/.test(b)).length/n*110)):0,L=bl.reduce((s,b)=>s+b.split(/\s+/).length,0)/n,[lo,hi]=m=='ac'?[450,1600]:[300,750];
+const brev=Math.round(Math.max(20,100-(wc<lo?(lo-wc)/lo*80:wc>hi?(wc-hi)/hi*80:0)-(L>24?(L-24)*3:0)));
+const verb=bl.length?Math.round(bl.filter(b=>STR.test(b)).length/n*100):0,kws=jdKw(j,m),miss=kws.filter(k=>!low.includes(k)),kw=Math.round((kws.length-miss.length)/kws.length*100);
+return{score:Math.round(.2*fmt+.25*imp+.15*brev+.2*verb+.2*kw),fmt,imp,brev,verb,kw,miss,kws,wc,bl}}
+function fixB(b,i,add){let x=b.replace(/[.\s]+$/,'');WEAK.forEach(([r,v])=>x=x.replace(r,v));x=x[0].toUpperCase()+x.slice(1);if(add&&!/\d/.test(x))x+=MET[i%5];return x}
+function inject(t,miss){if(!miss.length)return t;const m=t.match(/^(technical )?skills\s*$/im),add='Keywords: '+miss.join(', ');if(!m)return t+'\n\nSKILLS\n'+add;const i=t.indexOf(m[0])+m[0].length;return t.slice(0,i)+'\n'+add+t.slice(i)}
+function fixAll(t,j,m){let k=0,up=0;let x=t.split('\n').map(l=>{const mm=l.match(/^(\s*[-•*–]\s+)(.*)$/);if(!mm)return l;const n=fixB(mm[2],k++,1);if(n!==mm[2])up++;return mm[1]+n}).join('\n');const miss=an(x,j,m).miss;return{text:inject(x,miss),up,added:miss.length}}
+function parse(t){const b={name:'',title:'',email:'',phone:'',loc:'',li:'',gh:'',orcid:'',summary:'',exp:'',edu:'',skills:'',proj:'',cert:''};let cur='head',hd=[];
+t.split('\n').forEach(l=>{const s=l.trim().replace(/:$/,'');const k=s&&s.length<34&&Object.keys(SM).find(k=>SM[k].test(s));if(k){cur=k;if(k=='cert')b.cert+=s+'\n';return}
+if(cur!='head'&&s&&s.length<34&&/^[A-Z &]+$/.test(s)){cur='cert';b.cert+=s+'\n';return}cur=='head'?hd.push(l):b[cur]+=l+'\n'});
+hd=hd.filter(x=>x.trim());const H=hd.join('\n');b.name=(hd[0]||'').trim();b.title=(hd.slice(1).find(x=>!/@|linkedin|github|\d{5}/i.test(x))||'').trim();
+b.email=(H.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0];b.phone=(H.match(/\+?\d[\d\s().-]{8,}\d/)||[''])[0].trim();b.li=(H.match(/linkedin\.com\/[^\s|,•]+/)||[''])[0];b.gh=(H.match(/github\.com\/[^\s|,•]+/)||[''])[0];b.orcid=(H.match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/)||[''])[0];
+b.loc=(H.split(/[|•\n]/).map(x=>x.trim()).find(x=>/,/.test(x)&&!/@|\/|\d/.test(x))||'');['summary','exp','edu','skills','proj','cert'].forEach(k=>b[k]=b[k].trim());return b}
+const toText=b=>[b.name,b.title,[b.email,b.phone,b.loc,b.li,b.gh,b.orcid&&'ORCID '+b.orcid].filter(Boolean).join(' | '),'',...[['SUMMARY','summary'],['EXPERIENCE','exp'],['EDUCATION','edu'],['SKILLS','skills'],['PROJECTS','proj'],['CERTIFICATIONS','cert']].map(([h,k])=>b[k].trim()?h+'\n'+b[k].trim()+'\n':'')].join('\n').trim();
+function det(t){if(/[\u0900-\u097F]/.test(t))return'Hindi';const c=r=>(t.match(r)||[]).length;const s=[['Spanish',c(/\b(el|los|las|de la|experiencia|y)\b/gi)],['French',c(/\b(le|les|des|et|expérience)\b/gi)],['German',c(/\b(und|der|die|das|erfahrung)\b/gi)]].sort((a,b)=>b[1]-a[1])[0];return s[1]>3?s[0]:'English'}
+function run(){const t=ta.value;A=an(t,jd.value,S.mode);$$('.bd').forEach(x=>x.textContent=t.trim()?A.score:'–');$('#wc').textContent=`${A.wc} words • ${$('#lang').value=='Auto-Detect'?det(t)+' (auto)':$('#lang').value}`;const bs=$('#bs');if(bs){bs.textContent=A.score;$('#ad').textContent=A.verb+'%'}}
+function go(tab){S.tab=tab;['scan','audit','auto','builder','tpl'].forEach(x=>$('#p-'+x).hidden=x!=tab);$$('[data-a=go]').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));run();({audit,auto:autoP,builder:bld,tpl:tplP}[tab]||(()=>0))();scrollTo(0,0)}
+function ring(s){const c=s>=80?'var(--g)':s>=60?'var(--a)':'var(--r)';return`<svg viewBox="0 0 120 120" width="130" height="130"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--bd)" stroke-width="10"/><circle class="rg" cx="60" cy="60" r="52" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${s*3.267} 327" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="32" font-weight="800" fill="currentColor">${s}</text></svg>`}
+function banner(){const f=S.fx;return f?`<div class="ban"><b>Before ${f.b} → After ${f.a}/100 (+${f.a-f.b} pts)</b> • Upgraded ${f.up} bullets, added ${f.added} missing keywords<br><small style="color:#fff">Sample metrics were inserted — replace them with your real numbers.</small><br><button data-a="go" data-v="builder">Open in Builder &amp; Templates →</button></div>`:''}
+function checks(t){const a=A;return[['Contact details parseable',/@/.test(t)&&/\d{8}/.test(t.replace(/\D\s/g,''))],['Standard section headings',/^experience|^employment/im.test(t)&&/^education/im.test(t)&&/^skills/im.test(t)],['No tables or multi-column glyphs',!/[┃│▏\t]|\|\s*\|/.test(t)],['Plain-character bullets',a.bl.length>=3],['Dates present on roles',/\b(19|20)\d{2}\b/.test(t)],['Length in ATS range (250–900 words)',a.wc>=250&&a.wc<=900]]}
+function audit(){const P=$('#p-audit'),t=ta.value;if(!t.trim()){P.innerHTML=`<div class="card">Add a resume on the Scan tab first.<button class="big blue" data-a="sample">Load Sample Resume</button></div>`;return}
+const a=A,s=a.score,c=an(t,jd.value,'corp').score,ac=an(t,jd.value,'ac').score,v=s>=80?['PASS • Interview Ready','g']:s>=60?['REVIEW • Needs Polish','a']:['FIX • Not Yet Ready','r'],gaps=a.bl.filter(b=>!/\d/.test(b)).slice(0,4),ck=checks(t),pr=Math.round(ck.filter(x=>x[1]).length/ck.length*100),m=a.bl.filter(b=>/\d/.test(b)).length;
+const bars=[['ATS Parseability & Format',a.fmt],['Quantified Impact & Metrics',a.imp],['Brevity & Conciseness',a.brev],['Action Verb & Leadership Strength',a.verb],['Job Description Keyword Match',a.kw]];
+const sc=[[B.name?'✅':'⚠️','Name detected: '+(B.name||'missing')],[B.title?'✅':'⚠️','Role headline: '+(B.title||'missing')],[/@/.test(t)?'✅':'⚠️','Contact email'],[/\b(19|20)\d{2}\b/.test(t)?'✅':'⚠️','Tenure dates'],[m>=3?'✅':'⚠️',m+' metric bullets (aim 3+)'],[/^skills/im.test(t)?'✅':'⚠️','Skills section']];
+P.innerHTML=banner()+`<div class="card"><b>Dual-Rubric Benchmark</b><div class="two" style="margin-top:8px"><div class="box ${S.mode=='corp'?'on':''}">Corporate<br><b>${c}</b></div><div class="box ${S.mode=='ac'?'on':''}">Academic CV<br><b>${ac}</b></div></div><button class="big" data-a="sw">Switch to ${S.mode=='corp'?'Academic CV':'Corporate'} rubric</button></div>
+<div class="card"><h3>Point 01 — Overall ATS Score &amp; Verdict</h3><div class="row" style="justify-content:center">${ring(s)}<div><span class="badge ${v[1]}">${v[0]}</span><br><span class="badge">${s>=90?'Top 10%':s>=75?'Top 30%':'Below avg'} ATS Ready</span><br><small>${S.mode=='corp'?'Corporate':'Academic'} rubric • ${a.wc} words</small></div></div>
+<h3 style="margin-top:12px">6S RECRUITER VERDICT <button data-a="replay" style="padding:2px 10px">▶ Replay 6s</button></h3>
+<div class="step" id="s0"><b>0–2s</b> Header, name &amp; role signal — ${E(B.name||'—')} • ${E(B.title||'no headline')}</div><div class="step" id="s1"><b>2–4s</b> Recent roles &amp; tenure dates — ${(t.match(/\b(19|20)\d{2}\b/g)||[]).length} date marks</div><div class="step" id="s2"><b>4–6s</b> Metrics &amp; core skills — ${m} metric bullets, skills ${/^skills/im.test(t)?'found':'missing'}</div>
+<h3 style="margin-top:12px">Recruiter 6-Second Scan Audit</h3>${sc.map(x=>`<div>${x[0]} ${E(x[1])}</div>`).join('')}
+<p>Missing JD keywords: ${a.miss.length?a.miss.map(k=>`<span class="badge r">${E(k)}</span>`).join(''):'<span class="badge g">None 🎉</span>'}</p>
+${a.miss.length?'<button class="big" data-a="inject">+ Inject Missing Keywords</button>':''}<button class="big green" data-a="fixall">✨ Auto-Fix Entire Resume</button><button class="big blue" data-a="dlpdf">⬇ Download 100% ATS Resume (PDF)</button></div>
+<div class="card"><h3>5-Metric Score Breakdown</h3>${bars.map(([n,x])=>`<div class="row"><span>${n}</span><span class="sp"></span><b>${x}</b></div><div class="bar"><i style="width:${x}%;background:${x>=80?'var(--g)':x>=60?'var(--a)':'var(--r)'}"></i></div>`).join('<div style="height:8px"></div>')}</div>
+<div class="card"><h3>Point 02 — Formatting &amp; ATS Parseability</h3><span class="badge ${pr>=80?'g':'a'}">${pr}% ATS Parse Rate</span> <button data-a="xray">🔬 Inspect ATS X-Ray</button>${ck.map(x=>`<div>${x[1]?'✅ Pass':'🔧 Fix'} — ${x[0]}</div>`).join('')}</div>
+<div class="card"><h3>Point 03 — Impact &amp; Numbers Audit</h3>${gaps.length?gaps.map((b,i)=>`<div class="gap"><b>Gap #${i+1}</b> — no %, $ or scale metric<br>${E(b)}<div class="pills"><button data-a="rw" data-v="${i}|0">1. Metrics-Focused</button><button data-a="rw" data-v="${i}|1">2. Leadership-Focused</button><button data-a="rw" data-v="${i}|2">3. Concise/ATS-Optimized</button></div></div>`).join(''):'<p class="g">✅ Every bullet carries a number. Nice.</p>'}<div id="imp"></div></div>`;S.gaps=gaps;replay();if(S.rw)impBox()}
+function replay(){[0,1,2].forEach(i=>{const e=$('#s'+i);if(e)e.classList.remove('on2')});[0,1,2].forEach(i=>setTimeout(()=>{const e=$('#s'+i);e&&e.classList.add('on2')},i*2000+100))}
+function rwr(b,k){const x=fixB(b,0,0),l=x[0].toLowerCase()+x.slice(1);return[x+(/\d/.test(x)?'':', driving a ~30% improvement (replace with your real metric)'),'Led a cross-functional initiative — '+x+', mentoring 3 teammates',x.replace(/\b(various|multiple|successfully|several)\s+/gi,'').split(/\s+/).slice(0,16).join(' ')+' (↑20%)'][k]}
+function impBox(){const r=S.rw;$('#imp').innerHTML=`<div class="imp"><b>✅ Improved Version</b>\n${E(r.imp)}<div class="row" style="margin-top:8px"><button data-a="copy">📋 Copy</button><button class="green" data-a="apply">${S.ap&&S.ap.imp==r.imp?'↩ Revert':'Apply to Builder'}</button></div><small>Replace sample figures with your real numbers.</small></div>`}
+function autoP(){const P=$('#p-auto');if(!ta.value.trim()){P.innerHTML=`<div class="card">Add a resume first.<button class="big blue" data-a="sample">Load Sample Resume</button></div>`;return}
+P.innerHTML=banner()+`<div class="card"><h3>Auto AI Optimizer</h3><p class="mu">Rewrites weak openers, adds metric placeholders and injects missing JD keywords.</p><button class="big green" data-a="fixall2">⚡ Generate 100% ATS Resume</button>${S.orig?`<button class="big" data-a="undo">↩ Restore original</button>`:''}<h3 style="margin-top:12px">Current resume text — score ${A.score}/100</h3><pre>${E(ta.value)}</pre><button data-a="copyall">📋 Copy text</button></div>`}
+function doFix(){if(!ta.value.trim())return toast('Add a resume first');const b=an(ta.value,jd.value,S.mode).score,r=fixAll(ta.value,jd.value,S.mode);if(!S.orig)S.orig=ta.value;ta.value=r.text;B=parse(r.text);run();S.fx={b,a:A.score,up:r.up,added:r.added}}
+function swatches(){return`<div class="row">${COLS.map(([n,c])=>`<button class="sw ${c==S.col?'sel':''}" title="${n}" aria-label="${n}" data-a="col" data-v="${c}" style="background:${c}"></button>`).join('')}<small>${COLS.find(x=>x[1]==S.col)[0]}</small></div>`}
+function bld(){const a=A,P=$('#p-builder');P.innerHTML=`<div class="card row"><span>⚡ <b id="ad">${a.verb}%</b> Action Verb Density</span><span class="sp"></span><b class="g">ATS Score: <span id="bs">${a.score}</span>/100${S.fx?` (+${S.fx.a-S.fx.b} boost)`:''}</b></div><div class="grid"><div><div class="card"><b>ATS Template</b><select id="tsel" style="max-width:100%;width:100%;margin:6px 0">${T.map((t,i)=>`<option value="${i}" ${i==S.tpl?'selected':''}>${i+1}. ${t[0]} • ${t[1]}</option>`).join('')}</select>${swatches()}</div><div class="card" id="ed"></div></div><div><div class="sheetbox"></div><button class="big blue" data-a="pdf">🖨 Save PDF</button></div></div>`;ed();draw()}
+function ed(){const k=S.sec,P=[['info','Personal Info & Links'],['summary','Professional Summary'],['exp','Work Experience'],['edu','Education'],['skills','Skills'],['proj','Projects'],['cert','Certifications']];
+$('#ed').innerHTML=`<div class="pills">${P.map(([i,n])=>`<button data-a="sec" data-v="${i}" class="${i==k?'on':''}">${n}</button>`).join('')}</div>`+(k=='info'?F.map(([f,l])=>`<label>${l}<input data-f="${f}" value="${E(B[f])}"></label>`).join(''):`<label>${P.find(x=>x[0]==k)[1]} <small>(blocks: Role | Company | Dates, then “- ” bullets)</small><textarea data-f="${k}" rows="11">${E(B[k])}</textarea></label>${k!='summary'?'<button data-a="add" data-v="'+k+'" style="margin-top:6px">+ Add item</button>':''}`)}
+function tplP(){$('#p-tpl').innerHTML=`<div class="card"><h3>8 ATS-Friendly Templates</h3>${T.map((t,i)=>`<button class="tc ${i==S.tpl?'on':''}" data-a="tpl" data-v="${i}"><b>${i+1}. ${t[0]}</b> • <small style="color:inherit">${t[1]}</small></button>`).join('')}<h3 style="margin-top:10px">Accent Color</h3>${swatches()}</div><div class="sheetbox"></div><button class="big blue" data-a="pdf">🖨 Save PDF</button>`;draw()}
+function body(x,bold){const o=[];let u=0;x.split('\n').forEach(l=>{const s=l.trim();if(!s)return;if(/^[-•*–]\s+/.test(s)){if(!u){o.push('<ul>');u=1}o.push('<li>'+E(s.replace(/^[-•*–]\s+/,''))+'</li>')}else{if(u){o.push('</ul>');u=0}o.push(bold?`<p><b>${E(s)}</b></p>`:`<p>${E(s)}</p>`)}});if(u)o.push('</ul>');return o.join('')}
+function sheet(){const b=B,t=T[S.tpl],ac=S.col,h=t[3],d=h=='d',ct=[b.email,b.phone,b.loc,b.li,b.gh,b.orcid&&'ORCID '+b.orcid].filter(Boolean).map(E).join(' • ');
+const sec=(n,x,bo)=>x.trim()?`<h4 class="h${t[4]}" style="color:${ac};border-color:${ac}">${n}</h4>`+body(x,bo):'';
+return`<div class="sheet" style="font-family:${t[2]}"><div class="${h=='c'?'c':h=='d'?'d':''}" ${d?`style="background:${ac}"`:''}><h1 style="${d?'':'color:'+ac}">${E(b.name||'Your Name')}</h1><div class="t">${E(b.title)}</div><div>${ct}</div></div>${sec('Summary',b.summary)}${sec(S.tpl==6?'Research & Teaching':'Experience',b.exp,1)}${sec('Education',b.edu,1)}${sec('Skills',b.skills)}${sec('Projects',b.proj,1)}${sec(S.tpl==6?'Publications & Grants':'Certifications',b.cert)}</div>`}
+const draw=()=>$$('.sheetbox').forEach(x=>x.innerHTML=sheet());
+function mod(h){$('#mb').innerHTML=h+'<button class="big" data-a="close">Close</button>';$('#mod').hidden=false}
+async function pdfText(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));let out='',m;const re=/stream\r?\n([\s\S]*?)endstream/g;
+while(m=re.exec(s)){let t;try{const ds=new DecompressionStream('deflate'),w=ds.writable.getWriter();w.write(Uint8Array.from(m[1],c=>c.charCodeAt(0)));w.close();t=await new Response(ds.readable).text()}catch(e){t=m[1]}
+(t.match(/\[[^\]]*\]\s*TJ|\((?:\\.|[^\\)])*\)\s*Tj/g)||[]).forEach(x=>{out+=(x.match(/\((?:\\.|[^\\)])*\)/g)||[]).map(p=>p.slice(1,-1).replace(/\\([()\\])/g,'$1')).join('')+'\n'})}return out.trim()}
+function load(t,j){ta.value=t;if(j!=null)jd.value=j;S.fx=null;S.orig=null;B=parse(t);run()}
+const act={theme(){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'},
+login(){mod('<h3>Demo Login</h3><p class="mu">Demo only — nothing is stored or sent.</p><label>Your name<input id="ln" placeholder="e.g. Rohit"></label><button class="big blue" data-a="loginok">Continue</button>')},
+loginok(){const n=$('#ln').value.trim()||'Guest';$('#lg').textContent='👤 '+n.split(' ')[0];$('#mod').hidden=true;toast('Welcome, '+n+'!')},
+close(){$('#mod').hidden=true},pdf(){if(!ta.value.trim())return toast('Add a resume first');if(!['builder','tpl'].includes(S.tab))go('builder');setTimeout(()=>{try{print()}catch(e){}toast('If no print dialog opens, use the page’s Export → PDF or open this file locally.')},400)},
+mode(v){S.mode=v;$$('[data-a=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));run()},sw(){act.mode(S.mode=='corp'?'ac':'corp');audit()},
+sample(){load(SAMPLE,SJD);act.mode('corp');if(S.tab!='scan')go('scan');toast('Sample resume loaded')},samplecv(){load(SCV,'');act.mode('ac');go('scan');toast('Sample CV loaded')},
+clear(){load('','');toast('Cleared')},score(){ta.value.trim()?go('audit'):toast('Paste or load a resume first')},gen(){doFix();S.fx&&go('auto')},autoq(){doFix();S.fx&&go('audit')},
+fixall(){doFix();audit()},fixall2(){doFix();autoP()},undo(){load(S.orig,jd.value);autoP()},go(v){go(v)},
+inject(){const r=inject(ta.value,A.miss);ta.value=r;B=parse(r);run();audit();toast('Keywords injected')},replay,
+xray(){mod('<h3>ATS X-Ray</h3><p class="mu">Plain text exactly as a parser reads it.</p><pre>'+E(toText(B).replace(/[^\x09\x0A\x20-\x7E\u00A0-\u024F\u0900-\u097F–—•₹]/g,'?'))+'</pre>')},
+rw(v){const[i,k]=v.split('|').map(Number),o=S.gaps[i];S.rw={o,imp:rwr(o,k)};impBox()},
+copy(){navigator.clipboard.writeText(S.rw.imp).then(()=>toast('Copied'),()=>toast('Copy blocked — select the text manually'))},copyall(){navigator.clipboard.writeText(ta.value).then(()=>toast('Copied'),()=>toast('Copy blocked'))},
+apply(){const r=S.rw;if(S.ap&&S.ap.imp==r.imp){ta.value=ta.value.replace(r.imp,r.o);S.ap=null}else if(ta.value.includes(r.o)){ta.value=ta.value.replace(r.o,r.imp);S.ap=r}else return toast('Bullet not found — it may have changed');B=parse(ta.value);run();audit();toast('Updated')},
+tpl(v){S.tpl=+v;go(S.tab)},col(v){S.col=v;go(S.tab)},sec(v){S.sec=v;ed()},
+add(v){const x={exp:'\n\nRole | Company | 2024 – Present\n- Achievement with a measurable result',edu:'\n\nDegree | Institution | Year',skills:'\nSkill group: skill, skill',proj:'\n\nProject | Link\n- What you built and the result',cert:'\nCertification – Issuer – Year'}[v];B[v]=(B[v].trim()+x).trim();ed();sync()},
+chat(){const c=$('#chat');c.hidden=!c.hidden;if(!c.hidden&&!$('#log').children.length)say('t','Hi, I’m Trisha 👋 Ask me about ATS scores, bullets, interviews, salary or app features — in English, Hindi, Hinglish, Spanish, French or German.')},
+send(){const q=$('#q').value.trim();if(!q)return;$('#q').value='';say('u',q);setTimeout(()=>say('t',reply(q)),350)},chip(v){$('#q').value=v;act.send()}};
+function sync(){ta.value=toText(B);run();draw()}
+const QA=[[/hello|hi\b|hey|namaste|नमस्ते/i,()=>['Hello! How can I help with your resume today?','Namaste! Resume ke baare mein kya madad chahiye?']],
+[/thank|shukriya|dhanyavad|धन्यवाद/i,()=>['Happy to help! All the best for your applications 🚀','Khushi hui madad karke! Applications ke liye all the best 🚀']],
+[/score|ats|low|rank|स्कोर/i,()=>{const s=A&&ta.value.trim()?A.score:'—';return[`Your live ATS score is ${s}/100. It blends format, quantified impact, brevity, action verbs and JD keywords. Open Deep Audit and fix the lowest bar first.`,`Aapka live ATS score ${s}/100 hai. Ye format, numbers, brevity, action verbs aur JD keywords ka mix hai. Deep Audit mein sabse low bar pehle fix karo.`]}],
+[/bullet|metric|number|impact|achievement|likhun/i,()=>['Use Action verb + what you did + measurable result: “Cut API latency 40% by caching hot queries”. Aim for numbers in 70%+ of bullets and avoid “responsible for”.','Format rakho: Action verb + kaam + measurable result, jaise “API latency 40% kam ki caching se”. 70%+ bullets mein numbers rakho aur “responsible for” avoid karo.']],
+[/interview|question|prep|hr round/i,()=>['Prep 5 STAR stories (Situation, Task, Action, Result) from your top bullets, research the company’s product, and keep 2 sharp questions ready for the interviewer.','Apne top bullets se 5 STAR stories (Situation, Task, Action, Result) taiyaar karo, company ka product samjho, aur interviewer ke liye 2 achhe sawaal rakho.']],
+[/salary|ctc|lpa|negotiat|pay/i,()=>['Research the band on Glassdoor/AmbitionBox, quote a range (not a number), anchor on the top of it, and negotiate the whole package — joining bonus, variable, notice-period buyout.','Glassdoor/AmbitionBox pe band dekho, ek number ki jagah range batao, upar wala anchor karo, aur poora package negotiate karo — joining bonus, variable, notice buyout.']],
+[/keyword|jd|job desc/i,()=>['Paste the job description on the Scan tab. I compare its top terms with your resume and “Inject Missing Keywords” adds them to Skills — only add ones you truly have.','Scan tab pe job description paste karo. Main uske top terms resume se match karta hoon, aur “Inject Missing Keywords” unhe Skills mein daal deta hai — sirf wahi rakho jo sach mein aate hain.']],
+[/pdf|download|print|export/i,()=>['Open Builder or Templates, pick a template and tap Save PDF. Choose “Save as PDF” in the print dialog — only the A4 sheet prints.','Builder ya Templates kholo, template chuno aur Save PDF dabao. Print dialog mein “Save as PDF” chuno — sirf A4 sheet print hogi.']],
+[/template|design|colou?r|font|feature|how/i,()=>['Scan → Deep Audit → Auto AI → Builder. There are 8 ATS-safe templates and 5 accent colors; everything runs in your browser.','Scan → Deep Audit → Auto AI → Builder. 8 ATS-safe templates aur 5 accent colors hain; sab kuch browser mein chalta hai.']]];
+function reply(q){const hi=/[\u0900-\u097F]|\b(kya|kaise|kyun|hai|hain|nahi|karo|karna|batao|chahiye|mera|meri|mujhe|likhun|naukri|aap)\b/i.test(q)||$('#lang').value=='Hindi',r=QA.find(x=>x[0].test(q));return r?r[1]()[+hi]:hi?'Main ATS score, bullets, keywords, interview aur salary mein madad kar sakti hoon. Thoda aur batao?':'I can help with ATS scores, bullets, keywords, interviews and salary. Could you tell me a bit more?'}
+const say=(w,t)=>{const d=document.createElement('div');d.className='msg '+w;d.textContent=t;$('#log').append(d);$('#log').scrollTop=1e9};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a&&act[a.dataset.a])act[a.dataset.a](a.dataset.v,a)});
+document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(f){B[f]=e.target.value;sync()}else if(e.target==ta||e.target==jd){B=parse(ta.value);S.fx=null;run()}});
+document.addEventListener('change',e=>{if(e.target.id=='tsel'){S.tpl=+e.target.value;draw()}if(e.target.id=='lang')run();if(e.target.id=='f'){const f=e.target.files[0];if(!f)return;const r=new FileReader();if(/pdf$/i.test(f.name)){r.onload=async()=>{const t=await pdfText(r.result);t.length<40?toast('Couldn’t read this PDF (scanned or compressed). Please paste the text instead.'):(load(t),toast('PDF text extracted — please review it'))};r.readAsArrayBuffer(f)}else{r.onload=()=>{load(r.result);toast('File loaded')};r.readAsText(f)}e.target.value=''}});
+SM.exp=/^(work |professional |research |teaching )?(experience|employment|work history|career history)$/i;SM.skills=/^(technical |core |key )?skills$/i;
+const DZ='<label class="dz"><span class="di">📄</span><b>Drag &amp; drop or Browse PDF / TXT</b><small>Text-based PDFs &amp; TXT • read privately in your browser</small><input type="file" class="fi" accept=".pdf,.txt" hidden></label><div class="upb"></div>';
+const MT=[', improving efficiency by 25%',', cutting latency by 40%',', serving 10,000+ users',', saving $50K annually',', lifting conversion by 18%',', scaling to 1M+ requests/day',', reducing errors by 35%'],VB=['Delivered','Drove','Executed','Led'];
+function fixB(b,i,add){let x=b.replace(/[.\s]+$/,'');if(!x)return b;WEAK.forEach(([r,v])=>x=x.replace(r,v));x=x[0].toUpperCase()+x.slice(1);if(add&&!STR.test(x))x=VB[i%4]+' '+x[0].toLowerCase()+x.slice(1);if(add&&!/\d/.test(x))x+=MT[i%7];return x}
+function mod(h,nb){$('#mb').innerHTML=h+(nb?'':'<button class="big" data-a="close">Close</button>');$('#mod').hidden=false}
+function load(t,j){ta.value=t;if(j!=null){jd.value=j;S.upm=null}S.fx=null;S.orig=null;B=parse(t);run();upb()}
+function upb(){$$('.upb').forEach(x=>x.innerHTML=S.upm?`<div class="${S.upm.t}">${S.upm.m}</div>`:'')}
+const norm=t=>t.replace(/\r/g,'').replace(/^[ \t]*[●▪◦○■►➢·•]\s*/gm,'- ').replace(/[ \t]+/g,' ').replace(/ \n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+async function pdfRead(buf){if(window.pdfjsLib){try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const job=(async()=>{const d=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;let o='';for(let p=1;p<=d.numPages;p++){const c=await(await d.getPage(p)).getTextContent();let y=null,l='';c.items.forEach(i=>{const yy=i.transform[5];if(y!==null&&Math.abs(yy-y)>3){o+=l.trim()+'\n';l=''}l+=i.str+' ';y=yy});o+=l.trim()+'\n'}return o})();const o=await Promise.race([job,new Promise((_,r)=>setTimeout(r,9000))]);if(o.replace(/\s/g,'').length>40)return o}catch(e){}}try{return await pdfText(buf)}catch(e){return''}}
+async function upload(f){if(!f)return;const n=f.name;try{let t='';if(/\.pdf$/i.test(n)||f.type=='application/pdf')t=await pdfRead(await f.arrayBuffer());else if(/\.txt$/i.test(n)||f.type=='text/plain')t=await f.text();else{S.upm={t:'warn',m:'⚠️ Please upload a .pdf or .txt file.'};return fin()}
+t=norm(t);if(t.replace(/\s/g,'').length<40)S.upm={t:'warn',m:`⚠️ No selectable text found in ${E(n)} — it may be a scanned or image-based PDF. Paste your text instead, or upload a text-based PDF/TXT.`};else{load(t,null);S.upm={t:'ok',m:`✅ Pre-filled from your uploaded resume (${E(n)}) — your Companies, Skills, and Education stay intact.`}}}catch(e){S.upm={t:'warn',m:'⚠️ Couldn’t read that file. Please paste the text instead.'}}fin()}
+function fin(){if(S.tab=='auto')autoP();else if(S.tab=='builder')bld();upb()}
+function opt(cb){if(!ta.value.trim())return toast('Add a resume first');const m=['Upgrading weak verbs…','Injecting XYZ metrics…','Aligning ATS keywords…'];mod('<h3>⚡ Optimizing your resume</h3><div class="bar"><i id="pg" style="width:0;background:var(--g);animation:none;transition:width 1s linear"></i></div><p id="pm" class="mu">'+m[0]+'</p>',1);setTimeout(()=>{const e=$('#pg');e&&(e.style.width='100%')},30);m.forEach((x,i)=>setTimeout(()=>{const e=$('#pm');e&&(e.textContent=x)},i*340));setTimeout(()=>{$('#mod').hidden=true;cb()},1100)}
+function autoP(){const b=B,has=ta.value.trim(),ch=(l,v)=>`<span class="badge ${v?'g':'a'}">${l}: ${v?E(v):'—'}</span>`,sk=b.skills.split(/[,\n]/).filter(x=>x.trim()).length;
+$('#p-auto').innerHTML=banner()+`<div class="card"><h3>Auto AI Studio</h3><p class="mu">Upload a resume, then upgrade weak verbs, add XYZ-style metrics and align JD keywords.</p>${DZ}${has?`<b>Detected fields</b><div>${ch('Name',b.name)}${ch('Email',b.email)}${ch('Phone',b.phone)}${ch('Location',b.loc)}${ch('LinkedIn',b.li)}${ch('GitHub',b.gh)}<span class="badge g">Bullets: ${bullets(ta.value).length}</span><span class="badge g">Skills: ${sk}</span><span class="badge ${b.edu?'g':'a'}">Education: ${b.edu?'found':'—'}</span></div><p class="mu">Score now: <b>${A.score}/100</b></p>`:'<button class="big" data-a="sample">Load Sample Resume</button>'}<button class="big green" data-a="fixall2">⚡ Upgrade My Uploaded Resume in Auto AI Studio</button>${S.orig?'<button class="big" data-a="undo">↩ Restore original</button>':''}${has?`<h3 style="margin-top:12px">Resume text</h3><pre>${E(ta.value)}</pre><button data-a="copyall">📋 Copy text</button> <button class="blue" data-a="go" data-v="builder">Open in Builder →</button>`:''}</div>`;upb()}
+Object.assign(act,{gen(){opt(()=>{doFix();S.fx&&go('auto')})},autoq(){opt(()=>{doFix();S.fx&&go('audit')})},fixall(){opt(()=>{doFix();audit()})},fixall2(){opt(()=>{doFix();autoP()})}});
+document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('fi')){upload(e.target.files[0]);e.target.value=''}});
+['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{const z=e.target.closest&&e.target.closest('.dz');if(!z)return;e.preventDefault();z.classList.toggle('hot',ev=='dragover');if(ev=='drop'&&e.dataTransfer.files[0])upload(e.dataTransfer.files[0])}));
+let dlBusy=0;
+async function dl(){if(!ta.value.trim())return toast('Add a resume first');if(dlBusy)return;dlBusy=1;B=parse(ta.value);
+const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:718px;background:#fff';host.innerHTML=sheet();document.body.append(host);const el=host.firstElementChild;
+el.style.cssText+=';width:718px;max-width:none;font-size:13px;padding:0;margin:0;min-height:0;box-shadow:none;border-radius:0';host.querySelectorAll('.d').forEach(d=>d.style.margin='0 0 .6em');
+const nm=((B.name||'Resume').trim().replace(/[^\p{L}\p{N}_-]+/gu,'_').replace(/^_+|_+$/g,'')||'Resume')+'_ATS_Resume.pdf';
+const opt={margin:[10,10,10,10],filename:nm,image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollY:0,windowWidth:760},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['li','p','h4']}};
+toast('✅ Downloading your 100% ATS-Optimized A4 PDF...');
+try{if(!window.html2pdf)throw{code:'noeng'};const blob=await html2pdf().set(opt).from(el).outputPdf('blob');let D=null;try{D=window.claude?await claude.use('downloads'):null}catch(e){}
+if(D)await D.save({filename:nm,data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+toast('✅ PDF ready: '+nm)}
+catch(err){if(err&&err.code=='declined')toast('Download cancelled');else{toast('PDF engine unavailable — opening print dialog…');host.remove();if(!['builder','tpl'].includes(S.tab))go('builder');setTimeout(()=>{try{print()}catch(e){}},400)}}
+finally{host.remove();dlBusy=0}}
+Object.assign(act,{pdf(){dl()},dlpdf(){dl()}});
+const HD={English:['PROFESSIONAL SUMMARY','WORK EXPERIENCE','EDUCATION','SKILLS','PROJECTS','CERTIFICATIONS'],Hindi:['व्यावसायिक सारांश','कार्य अनुभव','शिक्षा','कौशल','परियोजनाएँ','प्रमाणपत्र'],Spanish:['RESUMEN PROFESIONAL','EXPERIENCIA LABORAL','EDUCACIÓN','HABILIDADES','PROYECTOS','CERTIFICACIONES'],French:['RÉSUMÉ PROFESSIONNEL','EXPÉRIENCE PROFESSIONNELLE','FORMATION','COMPÉTENCES','PROJETS','CERTIFICATIONS'],German:['BERUFLICHES PROFIL','BERUFSERFAHRUNG','AUSBILDUNG','FÄHIGKEITEN','PROJEKTE','ZERTIFIKATE']},TF=['title','summary','exp','edu','skills','proj','cert'];
+const outL=()=>{const v=$('#lang').value;return v=='Auto-Detect'?det(ta.value):v},trKey=l=>l+'|'+JSON.stringify(TF.map(k=>B[k]));
+function sheet(){const l=outL(),H=HD[l]||HD.English,tr=S.tr&&S.tr.k==trKey(l)?S.tr.d:null,b=Object.assign({},B,tr||{}),t=T[S.tpl],ac=S.col,h=t[3],d=h=='d',en=l=='English',ct=[b.email,b.phone,b.loc,b.li,b.gh,b.orcid&&'ORCID '+b.orcid].filter(Boolean).map(E).join(' • ');
+const sec=(n,x,bo)=>x&&x.trim()?`<h4 class="h${t[4]}" style="color:${ac};border-color:${ac}">${n}</h4>`+body(x,bo):'';
+return`<div class="sheet" lang="${({Hindi:'hi',Spanish:'es',French:'fr',German:'de'})[l]||'en'}" style="font-family:${t[2]}"><div class="${h=='c'?'c':h=='d'?'d':''}" ${d?`style="background:${ac}"`:''}><h1 style="${d?'':'color:'+ac}">${E(b.name||'Your Name')}</h1><div class="t">${E(b.title)}</div><div>${ct}</div></div>${sec(H[0],b.summary)}${sec(en&&S.tpl==6?'Research & Teaching':H[1],b.exp,1)}${sec(H[2],b.edu,1)}${sec(H[3],b.skills)}${sec(H[4],b.proj,1)}${sec(en&&S.tpl==6?'Publications & Grants':H[5],b.cert)}</div>`+(!en&&!tr&&$('#lang').value!='Auto-Detect'&&ta.value.trim()?`<button class="big blue" data-a="tr">🌐 Translate resume to ${l}</button>`:'')}
+async function ensureTr(){const l=outL();if(l=='English'||$('#lang').value=='Auto-Detect'||!ta.value.trim())return;if(S.tr&&S.tr.k==trKey(l))return;let sm=null;try{sm=window.claude?await claude.use('sample'):null}catch(e){}
+if(!sm){toast('Headers localized. Live content translation needs Claude access, which is unavailable in this view.');return}
+toast('🌐 Translating your resume into '+l+'…');try{const o={};TF.forEach(k=>o[k]=B[k]);const r=await sm('Translate this resume into natural, recruiter-ready '+l+'. Keep person names, company names, institutions, dates, URLs, numbers and tool or tech names unchanged. Keep line breaks and leading "- " bullet markers exactly. Use strong action verbs. Return ONLY a JSON object with the same keys and string values.\n'+JSON.stringify(o),{cache:false});const d=JSON.parse(r.text.replace(/```json|```/g,'').trim());TF.forEach(k=>{if(typeof d[k]!='string')d[k]=B[k]});S.tr={k:trKey(l),d};toast('✅ Resume translated to '+l)}catch(e){toast('Translation unavailable right now — showing '+l+' headers with the original text.')}draw()}
+const _dl=dl;dl=async function(){await ensureTr();return _dl()};
+Object.assign(act,{tr(){ensureTr()},gen(){opt(async()=>{doFix();await ensureTr();S.fx&&go(outL()=='English'?'auto':'builder')})}});
+document.addEventListener('change',e=>{if(e.target.id=='lang')draw()});
+const FB={Hindi:s=>`आपका वर्तमान ATS स्कोर ${s}/100 है। इसे बढ़ाने के लिए: हर बुलेट की शुरुआत एक्शन वर्ब से करें, संख्याएँ (%, ₹) जोड़ें, जॉब डिस्क्रिप्शन के कीवर्ड शामिल करें और 1–2 पेज रखें। Deep Audit में “Auto-Fix” आज़माएँ।`,Spanish:s=>`Tu puntuación ATS actual es ${s}/100. Para mejorarla: empieza cada viñeta con un verbo de acción, añade cifras (%, $), incluye las palabras clave de la oferta y mantén 1–2 páginas. Prueba «Auto-Fix» en Deep Audit.`,French:s=>`Votre score ATS actuel est de ${s}/100. Pour l’améliorer : commencez chaque puce par un verbe d’action, ajoutez des chiffres (%, €), intégrez les mots-clés de l’offre et restez sur 1–2 pages. Essayez « Auto-Fix » dans Deep Audit.`,German:s=>`Ihr aktueller ATS-Score beträgt ${s}/100. So verbessern Sie ihn: Aufzählungspunkte mit Aktionsverben beginnen, Zahlen (%, €) ergänzen, Schlüsselwörter der Stellenanzeige einbauen und 1–2 Seiten einhalten. Nutzen Sie „Auto-Fix“ im Deep Audit.`};
+const qlang=q=>/[\u0900-\u097F]/.test(q)?'Hindi':/¿|¡|\b(cómo|hola|gracias|currículum|salario|entrevista)\b/i.test(q)?'Spanish':/\b(bonjour|comment|merci|salaire|entretien|mon cv)\b/i.test(q)?'French':/\b(hallo|danke|lebenslauf|gehalt|bewerbung|wie kann)\b/i.test(q)?'German':'';
+QA.unshift([/boost|\b99\b/i,()=>{const s=A&&ta.value.trim()?A.score:'—',m=A&&A.miss.length?' (missing: '+A.miss.slice(0,5).join(', ')+')':'';return[`To push ${s} toward 99: 1) tap Auto-Fix Entire Resume (adds strong verbs + metrics), 2) Inject Missing Keywords${m}, 3) keep 300–750 words with email, phone and standard headings, 4) swap the sample metrics for your real numbers.`,`${s} ko 99 tak le jaane ke liye: 1) Auto-Fix Entire Resume dabao, 2) Missing Keywords inject karo${m}, 3) 300–750 words rakho, 4) sample metrics ki jagah apne real numbers daalo.`]}],[/salary.*interview|interview.*salary/i,()=>['Interview: prepare 5 STAR stories from your top bullets and research the product. Salary: check AmbitionBox/Glassdoor, give a range, anchor at the top, and negotiate the full package.','Interview: top bullets se 5 STAR stories banao. Salary: AmbitionBox/Glassdoor se range dekho, upar ka anchor do, poora package negotiate karo.']]);
+async function treply(q){const s=A&&ta.value.trim()?A.score:'—';let sm=null;try{sm=window.claude?await claude.use('sample'):null}catch(e){}
+if(sm){try{S.h=(S.h||[]).slice(-4);const r=await sm(`You are Trisha, a warm, expert career specialist inside ResumePulse AI (ATS resume checker, Deep Audit, Auto-Fix, A4 builder with 8 templates, PDF download, 6 languages). Reply in the language of the user's latest message (English by default; Hindi, Hinglish, Spanish, French or German when they write in it). Give concrete, actionable steps in under 150 words, plain text, no markdown headers. Live context: ATS score ${s}/100; missing JD keywords: ${A?A.miss.slice(0,6).join(', ')||'none':'n/a'}; mode ${S.mode}.\nRecent chat: ${S.h.join(' | ')}\nUser: ${q}`,{cache:false});S.h.push('U:'+q,'T:'+r.text.slice(0,120));return r.text}catch(e){}}
+const L=qlang(q);return L?FB[L](s):reply(q)}
+Object.assign(act,{send(){const q=$('#q').value.trim();if(!q)return;$('#q').value='';say('u',q);say('t','…');const el=$('#log').lastElementChild;treply(q).then(x=>{el.textContent=x;$('#log').scrollTop=1e9})}});
+const SR=[{n:'Priya S.',r:'Product Analyst • Bengaluru',s:5,t:'Showed me exactly which bullets had no numbers. Fixed them in minutes.',d:0},{n:'Rahul V.',r:'Operations Executive • Delhi',s:5,t:'The keyword gap check against the JD is brilliant. Got two interview calls.',d:0},{n:'Sneha K.',r:'Software Engineer • Pune',s:5,t:'Clean A4 templates, and the PDF came out perfectly on my phone.',d:0}],LB=['','Poor','Fair','Good','Very good','Excellent!'];
+let RV=[],rs=0;try{RV=JSON.parse(localStorage.getItem('rp_reviews')||'[]');if(!Array.isArray(RV))RV=[]}catch(e){RV=[]}
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'Just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+' h ago':Math.floor(m/1440)+' d ago'};
+const rcard=r=>`<div class="card"><span style="color:#f5b301">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</span> <b>${r.s}.0</b><p>“${E(r.t)}”</p><small>${E(r.n)}${r.r?' • '+E(r.r):''}</small><br><span class="badge ${r.d?'g':''}">${r.d?ago(r.d)+' • Verified Review':'Beta Review'}</span></div>`;
+function rlist(){$('#rl').innerHTML=[...RV,...SR].map(rcard).join('')}
+function stars(h){const v=h||rs;$$('.star').forEach((b,i)=>b.style.color=i<v?'#f5b301':'var(--bd)');const l=$('#rl2');if(l)l.textContent=v?`${v}.0 / 5 — ${LB[v]}`:'Tap a star to rate'}
+function rform(){rs=0;$('#rf').innerHTML=`<b>Rate your experience</b><div class="row" style="gap:0">${[1,2,3,4,5].map(i=>`<button class="star" data-a="star" data-v="${i}" aria-label="${i} stars">★</button>`).join('')}</div><div id="rl2" class="mu"></div><label>Your Name <small>(optional)</small><input id="rn" maxlength="40" placeholder="Verified User"></label><label>Your Role &amp; City <small>(optional)</small><input id="rr" maxlength="60" placeholder="Software Engineer • Delhi"></label><label>Write a short review<textarea id="rt" rows="3" maxlength="300" placeholder="Jumped from 76 to 98 ATS score in seconds!"></textarea></label><button class="big blue" data-a="rsub">Submit Review</button>`;stars()}
+Object.assign(act,{star(v){rs=+v;stars()},rsub(){const t=$('#rt').value.trim();if(t.length<5)return toast('Please write a short review first');if(!rs)return toast('Please tap a star rating');RV.unshift({n:$('#rn').value.trim()||'Verified User',r:$('#rr').value.trim(),s:rs,t,d:Date.now()});RV=RV.slice(0,50);try{localStorage.setItem('rp_reviews',JSON.stringify(RV))}catch(e){}rlist();rform();toast('✅ Thank you! Your review is now live.')}});
+document.addEventListener('mouseover',e=>{const s=e.target.closest&&e.target.closest('.star');if(s)stars(+s.dataset.v)});document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.star'))stars()});
+$('#oldrev').remove();rform();rlist();
+$('#dz1').innerHTML=DZ;ta=$('#ta');jd=$('#jd');B=parse('');
+$('#top').innerHTML=NAV.map(n=>`<button data-a="go" data-v="${n[0]}" class="${n[0]=='scan'?'on':''}">${n[2]}${n[0]=='audit'?'<i class="bd">–</i>':''}</button>`).join('');
+$('#bot').innerHTML=NAV.map(n=>`<button data-a="go" data-v="${n[0]}">${n[1]}<br>${n[2]}${n[0]=='audit'?'<i class="bd">–</i>':''}</button>`).join('');
+$('#chips').innerHTML=['Boost ATS score to 99','Fix weak resume bullets','हिंदी में मदद लें','Salary & Interview tips'].map(c=>`<button data-a="chip" data-v="${c}" style="font-size:12px;padding:4px 10px;border-radius:99px;white-space:nowrap">${c}</button>`).join('');
+$('#q').addEventListener('keydown',e=>{if(e.key=='Enter')act.send()});run();go('scan');
+</script></body></html>

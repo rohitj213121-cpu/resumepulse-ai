@@ -489,14 +489,15 @@ if(mainEl&&s2)mainEl.appendChild(s2);
   try{
     var taEl=document.getElementById('ta');
     if(!taEl)return;
-    var cleanResumeText=function(raw){
+        var cleanResumeText=function(raw){
       if(typeof raw!=='string'||!raw)return raw;
       return raw
-        .replace(/•\s*Drove\s*[-\s–—] \s*,\s*cutting latency by 40%/gi,'• Streamlined core operational workflows and cross-functional delivery, cutting turnaround latency by 40%')
+        .replace(/•\s*(Drove|Delivered|Engineered|Built)\s*[-\s–—]{2,},?\s*/gi,'')
         .replace(/\bKeywords:\s*/gi,'')
-        .replace(/([a-z,])\r?\n([a-z])/g,'$1 $2')
+        .replace(/([a-z,&])\r?\n([a-z])/g,'$1 $2')
         .replace(/\n{3,}/g,'\n\n');
     };
+
     var proto=Object.getPrototypeOf(taEl);
     var desc=proto?Object.getOwnPropertyDescriptor(proto,'value'):null;
     if(desc&&typeof desc.get==='function'&&typeof desc.set==='function'){

@@ -419,5 +419,70 @@ $('#q').addEventListener('keydown',e=>{if(e.key=='Enter')act.send()});run();go('
     }
   };
 })();
+</script> 
+ <section aria-label="Account and Data Controls" style="max-width:960px;margin:-64px auto 84px;padding:14px 18px;border:1px solid var(--bd,#e2e8f0);border-radius:14px;background:var(--card,#ffffff);color:var(--tx,#0f172a);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-family:inherit">
+  <span id="rp-acct-status" style="font-size:12px;color:var(--mu,#475569)">⚙️ Account &amp; Local Data Controls</span>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <button type="button" id="rp-reactivate-btn" onclick="rpToggleDeactivate(false)" style="display:none;background:#047857;color:#fff;border:none;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">✅ Reactivate Account</button>
+    <button type="button" id="rp-deact-btn" onclick="document.getElementById('rp-acct-modal').style.display='flex'" style="background:transparent;border:1px solid #d97706;color:#b45309;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">⏸️ Deactivate / Delete Account</button>
+  </div>
+</section>
+
+<div id="rp-acct-modal" role="dialog" aria-modal="true" aria-labelledby="rp-acct-h" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:9999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#ffffff;color:#0f172a;max-width:440px;width:100%;padding:22px;border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,.25)">
+    <h3 id="rp-acct-h" style="margin:0 0 8px;font-size:17px">Account &amp; Data Settings</h3>
+    <p style="font-size:13px;color:#475569;line-height:1.5;margin:0 0 14px">Choose whether to pause your profile temporarily or permanently erase all local data from this browser:</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+      <button type="button" onclick="rpToggleDeactivate(true)" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;text-align:left;cursor:pointer">⏸️ Temporary Deactivate Account<br><span style="font-weight:400;font-size:11px;display:block;margin-top:2px">Pause your session &amp; hide profile data until you reactivate.</span></button>
+      <button type="button" onclick="rpPermDelete()" style="background:#fee2e2;color:#991b1b;border:1px solid #ef4444;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;text-align:left;cursor:pointer">🗑️ Permanently Delete Account &amp; Data<br><span style="font-weight:400;font-size:11px;display:block;margin-top:2px">Immediately erase all saved resumes, reviews, and session data.</span></button>
+    </div>
+    <button type="button" onclick="document.getElementById('rp-acct-modal').style.display='none'" style="background:#e2e8f0;color:#0f172a;border:none;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  function safeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function safeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function safeDel(k){try{localStorage.removeItem(k);}catch(e){}}
+  function syncAcctUI(){
+    var isDeact=safeGet('rp_deactivated')==='1';
+    var rb=document.getElementById('rp-reactivate-btn');
+    var db=document.getElementById('rp-deact-btn');
+    var st=document.getElementById('rp-acct-status');
+    var lg=document.getElementById('lg');
+    if(rb)rb.style.display=isDeact?'inline-block':'none';
+    if(db)db.textContent=isDeact?'⚙️ Account Settings':'⏸️ Deactivate / Delete Account';
+    if(st)st.textContent=isDeact?'⏸️ Account Status: Temporarily Deactivated':'⚙️ Account & Local Data Controls';
+    if(lg&&isDeact)lg.textContent='⏸️ Paused';
+  }
+  window.rpToggleDeactivate=function(pause){
+    var modal=document.getElementById('rp-acct-modal');
+    if(pause){
+      safeSet('rp_deactivated','1');
+      if(modal)modal.style.display='none';
+      syncAcctUI();
+      alert('Your account is now temporarily deactivated. Tap "Reactivate Account" anytime to restore.');
+    }else{
+      safeDel('rp_deactivated');
+      var lg=document.getElementById('lg');
+      if(lg)lg.textContent='👤 Demo';
+      syncAcctUI();
+      alert('Welcome back! Your account has been reactivated.');
+    }
+  };
+  window.rpPermDelete=function(){
+    if(!confirm('Permanently delete your account and all local data? This action cannot be undone.'))return;
+    try{localStorage.clear();sessionStorage.clear();}catch(e){}
+    var ta=document.getElementById('ta');if(ta)ta.value='';
+    var jd=document.getElementById('jd');if(jd)jd.value='';
+    var lg=document.getElementById('lg');if(lg)lg.textContent='👤 Demo';
+    var modal=document.getElementById('rp-acct-modal');if(modal)modal.style.display='none';
+    syncAcctUI();
+    alert('Your account and all local data have been permanently deleted.');
+  };
+  syncAcctUI();
+})();
 </script>
+
  </html>

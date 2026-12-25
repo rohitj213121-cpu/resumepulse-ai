@@ -492,7 +492,7 @@ if(mainEl&&s2)mainEl.appendChild(s2);
     var cleanResumeText=function(raw){
       if(typeof raw!=='string'||!raw)return raw;
       return raw
-        .replace(/•\s*Drove\s*-+\s*,\s*cutting latency by 40%/gi,'• Streamlined core operational workflows and cross-functional delivery, cutting turnaround latency by 40%')
+        .replace(/•\s*Drove\s*[-\s–—] \s*,\s*cutting latency by 40%/gi,'• Streamlined core operational workflows and cross-functional delivery, cutting turnaround latency by 40%')
         .replace(/\bKeywords:\s*/gi,'')
         .replace(/([a-z,])\r?\n([a-z])/g,'$1 $2')
         .replace(/\n{3,}/g,'\n\n');

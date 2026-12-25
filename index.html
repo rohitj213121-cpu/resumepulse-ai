@@ -481,11 +481,12 @@ $('#q').addEventListener('keydown',e=>{if(e.key=='Enter')act.send()});run();go('
     syncAcctUI();
     alert('Your account and all local data have been permanently deleted.');
   };
- var mainEl=document.querySelector('main');
-var s1=document.getElementById('rp-pro-suite');
+var mainEl=document.getElementById('p-scan')||document.querySelector('.pg');var s1=document.getElementById('rp-pro-suite');
 var s2=document.querySelector('[aria-label="Account and Data Controls"]');
 if(mainEl&&s1)mainEl.appendChild(s1);
 if(mainEl&&s2)mainEl.appendChild(s2);
+
+
 
   syncAcctUI();
 })();

@@ -487,28 +487,41 @@ if(mainEl&&s1)mainEl.appendChild(s1);
 if(mainEl&&s2)mainEl.appendChild(s2);
 (function(){
   try{
-    var taEl=document.getElementById('ta');
-    if(!taEl)return;
-        var cleanResumeText=function(raw){
-      if(typeof raw!=='string'||!raw)return raw;
-      return raw
-        .replace(/•\s*(Drove|Delivered|Engineered|Built)\s*[-\s–—]{2,},?\s*/gi,'')
+    function scrub(s){
+      if(typeof s!=='string'||!s)return s;
+      return s
+        .replace(/[•\-*]?\s*(?:Drove|Delivered|Engineered|Built)?\s*(?:-\s*){2,},?\s*/gi,'')
         .replace(/\bKeywords:\s*/gi,'')
-        .replace(/([a-z,&])\r?\n([a-z])/g,'$1 $2')
         .replace(/\n{3,}/g,'\n\n');
-    };
-
-    var proto=Object.getPrototypeOf(taEl);
-    var desc=proto?Object.getOwnPropertyDescriptor(proto,'value'):null;
-    if(desc&&typeof desc.get==='function'&&typeof desc.set==='function'){
-      Object.defineProperty(taEl,'value',{
-        configurable:true,
-        get:function(){return desc.get.call(this);},
-        set:function(v){desc.set.call(this,cleanResumeText(v==null?'':String(v)));}
+    }
+    var ta=document.getElementById('ta');
+    if(ta){
+      var d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
+      if(d&&d.set){
+        Object.defineProperty(ta,'value',{
+          configurable:true,
+          get:function(){return d.get.call(this);},
+          set:function(v){d.set.call(this,scrub(String(v)));}
+        });
+      }
+      ta.addEventListener('input',function(){
+        var c=scrub(ta.value);
+        if(c!==ta.value)d.set.call(ta,c);
       });
     }
-  }catch(err){}
+    document.addEventListener('click',function(){
+      setTimeout(function(){
+        ['sheet','prv','p-tpl'].forEach(function(id){
+          var el=document.getElementById(id);
+          if(el&&el.innerHTML.indexOf('- -')!==-1){
+            el.innerHTML=el.innerHTML.replace(/[•\-*]?\s*(?:Drove|Delivered|Engineered|Built)?\s*(?:-\s*){2,},?\s*/gi,'');
+          }
+        });
+      },80);
+    },true);
+  }catch(e){}
 })();
+
 
 
 

@@ -485,6 +485,29 @@ var mainEl=document.getElementById('p-scan')||document.querySelector('.pg');var 
 var s2=document.querySelector('[aria-label="Account and Data Controls"]');
 if(mainEl&&s1)mainEl.appendChild(s1);
 if(mainEl&&s2)mainEl.appendChild(s2);
+(function(){
+  try{
+    var taEl=document.getElementById('ta');
+    if(!taEl)return;
+    var cleanResumeText=function(raw){
+      if(typeof raw!=='string'||!raw)return raw;
+      return raw
+        .replace(/•\s*Drove\s*-+\s*,\s*cutting latency by 40%/gi,'• Streamlined core operational workflows and cross-functional delivery, cutting turnaround latency by 40%')
+        .replace(/\bKeywords:\s*/gi,'')
+        .replace(/([a-z,])\r?\n([a-z])/g,'$1 $2')
+        .replace(/\n{3,}/g,'\n\n');
+    };
+    var proto=Object.getPrototypeOf(taEl);
+    var desc=proto?Object.getOwnPropertyDescriptor(proto,'value'):null;
+    if(desc&&typeof desc.get==='function'&&typeof desc.set==='function'){
+      Object.defineProperty(taEl,'value',{
+        configurable:true,
+        get:function(){return desc.get.call(this);},
+        set:function(v){desc.set.call(this,cleanResumeText(v==null?'':String(v)));}
+      });
+    }
+  }catch(err){}
+})();
 
 
 

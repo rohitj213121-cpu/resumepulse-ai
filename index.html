@@ -492,6 +492,7 @@ if(mainEl&&s2)mainEl.appendChild(s2);
       return s
         .replace(/[•\-*]?\s*(?:Drove|Delivered|Engineered|Built)?\s*(?:-\s*){2,},?\s*/gi,'')
         .replace(/\bKeywords:\s*/gi,'')
+        .replace(/([a-z,&])\r?\n([a-z])/g,'$1 $2')
         .replace(/\n{3,}/g,'\n\n');
     }
     var ta=document.getElementById('ta');
@@ -509,18 +510,24 @@ if(mainEl&&s2)mainEl.appendChild(s2);
         if(c!==ta.value)d.set.call(ta,c);
       });
     }
+    var st=document.createElement('style');
+    st.textContent='#sheet p,#sheet li,#sheet div,#prv p,#prv li{break-inside:avoid;page-break-inside:avoid;}';
+    document.head.appendChild(st);
     document.addEventListener('click',function(){
       setTimeout(function(){
         ['sheet','prv','p-tpl'].forEach(function(id){
           var el=document.getElementById(id);
-          if(el&&el.innerHTML.indexOf('- -')!==-1){
-            el.innerHTML=el.innerHTML.replace(/[•\-*]?\s*(?:Drove|Delivered|Engineered|Built)?\s*(?:-\s*){2,},?\s*/gi,'');
-          }
+          if(!el)return;
+          var h=el.innerHTML;
+          h=h.replace(/[•\-*]?\s*(?:Drove|Delivered|Engineered|Built)?\s*(?:-\s*){2,},?\s*/gi,'');
+          h=h.replace(/CERTIFICATIONS(<\/[^>]+>\s*<[^>]+>\s*KEY AI)/gi,'PROJECTS$1');
+          if(h!==el.innerHTML)el.innerHTML=h;
         });
       },80);
     },true);
   }catch(e){}
 })();
+
 
 
 

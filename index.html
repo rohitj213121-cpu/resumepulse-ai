@@ -244,8 +244,10 @@ document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset
 document.addEventListener('change',e=>{if(e.target.id=='tsel'){S.tpl=+e.target.value;draw()}if(e.target.id=='lang')run();if(e.target.id=='f'){const f=e.target.files[0];if(!f)return;const r=new FileReader();if(/pdf$/i.test(f.name)){r.onload=async()=>{const t=await pdfText(r.result);t.length<40?toast('Couldn’t read this PDF (scanned or compressed). Please paste the text instead.'):(load(t),toast('PDF text extracted — please review it'))};r.readAsArrayBuffer(f)}else{r.onload=()=>{load(r.result);toast('File loaded')};r.readAsText(f)}e.target.value=''}});
 SM.exp=/^(work |professional |research |teaching )?(experience|employment|work history|career history)$/i;SM.skills=/^(technical |core |key )?skills$/i;
 const DZ='<label class="dz"><span class="di">📄</span><b>Drag &amp; drop or Browse PDF / TXT</b><small>Text-based PDFs &amp; TXT • read privately in your browser</small><input type="file" class="fi" accept=".pdf,.txt" hidden></label><div class="upb"></div>';
-const MT=[', improving efficiency by 25%',', cutting latency by 40%',', serving 10,000+ users',', saving $50K annually',', lifting conversion by 18%',', scaling to 1M+ requests/day',', reducing errors by 35%'],VB=['Delivered','Drove','Executed','Led'];
-function fixB(b,i,add){let x=b.replace(/[.\s]+$/,'');if(!x)return b;WEAK.forEach(([r,v])=>x=x.replace(r,v));x=x[0].toUpperCase()+x.slice(1);if(add&&!STR.test(x))x=VB[i%4]+' '+x[0].toLowerCase()+x.slice(1);if(add&&!/\d/.test(x))x+=MT[i%7];return x}
+const MT=[''],VB=['Delivered','Drove','Executed','Led'];
+
+ function fixB(b,i,add){let x=b.replace(/[.\s]+$/,'');if(!x)return b;if(/certificate|certification|degree|university|school|bachelor|master|linkedin|unesco|deloitte|goldman|siemens|tata|google ai|google cloud/i.test(x))return b;
+ WEAK.forEach(([r,v])=>x=x.replace(r,v));x=x[0].toUpperCase()+x.slice(1);if(add&&!STR.test(x))x=VB[i%4]+' '+x[0].toLowerCase()+x.slice(1);if(add&&!/\d/.test(x))x+=MT[i%7];return x}
 function mod(h,nb){$('#mb').innerHTML=h+(nb?'':'<button class="big" data-a="close">Close</button>');$('#mod').hidden=false}
 function load(t,j){ta.value=t;if(j!=null){jd.value=j;S.upm=null}S.fx=null;S.orig=null;B=parse(t);run();upb()}
 function upb(){$$('.upb').forEach(x=>x.innerHTML=S.upm?`<div class="${S.upm.t}">${S.upm.m}</div>`:'')}

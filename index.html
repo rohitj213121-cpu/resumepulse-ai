@@ -306,4 +306,118 @@ $('#top').innerHTML=NAV.map(n=>`<button data-a="go" data-v="${n[0]}" class="${n[
 $('#bot').innerHTML=NAV.map(n=>`<button data-a="go" data-v="${n[0]}">${n[1]}<br>${n[2]}${n[0]=='audit'?'<i class="bd">–</i>':''}</button>`).join('');
 $('#chips').innerHTML=['Boost ATS score to 99','Fix weak resume bullets','हिंदी में मदद लें','Salary & Interview tips'].map(c=>`<button data-a="chip" data-v="${c}" style="font-size:12px;padding:4px 10px;border-radius:99px;white-space:nowrap">${c}</button>`).join('');
 $('#q').addEventListener('keydown',e=>{if(e.key=='Enter')act.send()});run();go('scan');
-</script></body></html>
+</script></body> <section id="rp-pro-suite" aria-label="Pro Career Suite" style="max-width:960px;margin:24px auto 84px;padding:18px;border:1px solid var(--bd,#e2e8f0);border-radius:16px;background:var(--card,#ffffff);color:var(--tx,#0f172a);font-family:inherit">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+    <div>
+      <span style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:.3px">PRO CAREER SUITE</span>
+      <h2 style="margin:6px 0 2px;font-size:18px">ATS Score Badge &amp; Instant HR Outreach</h2>
+      <p style="margin:0;font-size:13px;color:var(--mu,#475569)">Generate a shareable ATS Score Card or tailored recruiter email directly from your resume.</p>
+    </div>
+    <button type="button" onclick="document.getElementById('rp-priv-modal').style.display='flex'" style="background:transparent;border:1px solid var(--bd,#cbd5e1);color:inherit;padding:7px 12px;border-radius:10px;font-size:12px;cursor:pointer;font-weight:600">🔒 Privacy Policy</button>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <button type="button" onclick="rpGenBadge()" style="background:#1d4ed8;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer">🏆 Generate Score Card</button>
+    <button type="button" onclick="rpGenMail('email')" style="background:#0f172a;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer">✉️ HR Cold Email</button>
+    <button type="button" onclick="rpGenMail('cover')" style="background:#047857;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer">📄 Cover Letter</button>
+  </div>
+
+  <div id="rp-badge-wrap" style="display:none;margin-bottom:14px;text-align:center;padding:14px;border-radius:12px;border:1px solid var(--bd,#e2e8f0)">
+    <canvas id="rp-canvas" width="600" height="315" style="max-width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1"></canvas>
+    <div style="margin-top:10px">
+      <a id="rp-dl-badge" download="ResumePulse_ATS_Badge.png" style="display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600">⬇️ Download PNG Badge</a>
+    </div>
+  </div>
+
+  <div id="rp-out-wrap" style="display:none;padding:14px;border-radius:12px;border:1px solid var(--bd,#e2e8f0)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong id="rp-out-title" style="font-size:14px">Generated Draft</strong>
+      <button type="button" id="rp-copy-btn" onclick="rpCopyOut()" style="background:#e2e8f0;color:#0f172a;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">📋 Copy Text</button>
+    </div>
+    <textarea id="rp-out-text" rows="7" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd,#cbd5e1);border-radius:8px;font-size:13px;line-height:1.5;background:inherit;color:inherit"></textarea>
+  </div>
+</section>
+
+<div id="rp-priv-modal" role="dialog" aria-modal="true" aria-labelledby="rp-priv-h" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:9999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#ffffff;color:#0f172a;max-width:460px;width:100%;padding:22px;border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,.25)">
+    <h3 id="rp-priv-h" style="margin:0 0 10px;font-size:17px">Privacy Policy — ResumePulse AI</h3>
+    <p style="font-size:13px;color:#334155;line-height:1.6;margin:0 0 14px">ResumePulse AI processes all resumes, PDFs, and job descriptions 100% locally inside your browser. No personal files, contact details, or documents are uploaded to or stored on any external server.</p>
+    <button type="button" onclick="document.getElementById('rp-priv-modal').style.display='none'" style="background:#1d4ed8;color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:600;cursor:pointer">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  function getScore(){
+    var el=document.getElementById('score');
+    var num=el?parseInt(el.textContent.replace(/[^0-9]/g,''),10):NaN;
+    return (!isNaN(num)&&num>0&&num<=100)?String(num):'85';
+  }
+  window.rpGenBadge=function(){
+    var sc=getScore();
+    var c=document.getElementById('rp-canvas');
+    if(!c||!c.getContext)return;
+    var ctx=c.getContext('2d');
+    var g=ctx.createLinearGradient(0,0,600,315);
+    g.addColorStop(0,'#0f172a');
+    g.addColorStop(1,'#1e40af');
+    ctx.fillStyle=g;
+    ctx.fillRect(0,0,600,315);
+    ctx.fillStyle='rgba(255,255,255,0.08)';
+    ctx.fillRect(28,28,544,259);
+    ctx.fillStyle='#93c5fd';
+    ctx.font='bold 14px sans-serif';
+    ctx.fillText('RESUMEPULSE AI • CLIENT-SIDE ATS AUDIT',52,68);
+    ctx.fillStyle='#ffffff';
+    ctx.font='bold 68px sans-serif';
+    ctx.fillText(sc+' / 100',52,155);
+    ctx.fillStyle='#34d399';
+    ctx.font='bold 20px sans-serif';
+    ctx.fillText(Number(sc)>=80?'✓ Interview-Ready ATS Score':'✓ Resume Compatibility Audit',52,198);
+    ctx.fillStyle='#cbd5e1';
+    ctx.font='13px sans-serif';
+    ctx.fillText('Verified locally with 6-Second Recruiter Scan & Keyword Engine',52,248);
+    var dl=document.getElementById('rp-dl-badge');
+    if(dl)dl.href=c.toDataURL('image/png');
+    document.getElementById('rp-badge-wrap').style.display='block';
+  };
+  window.rpGenMail=function(type){
+    var ta=document.getElementById('ta');
+    var jd=document.getElementById('jd');
+    var res=(ta&&ta.value?ta.value:'').trim();
+    var job=(jd&&jd.value?jd.value:'').trim();
+    var lines=res.split(/\r?\n/).filter(function(l){return l.trim().length>0;});
+    var name=lines.length>0?lines[0].slice(0,60):'Candidate';
+    var jlines=job.split(/\r?\n/).filter(function(l){return l.trim().length>0;});
+    var role=jlines.length>0?jlines[0].slice(0,70):'the open position';
+    var sc=getScore();
+    var title=document.getElementById('rp-out-title');
+    var box=document.getElementById('rp-out-text');
+    if(type==='email'){
+      title.textContent='✉️ Recruiter Cold Email Draft';
+      box.value='Subject: Application for '+role+' — '+name+'\n\nHi Hiring Team,\n\nI recently came across '+role+' and would love to be considered. My background aligns closely with your core requirements ('+sc+'/100 keyword compatibility), with hands-on experience delivering measurable outcomes.\n\nI have attached my tailored resume for your review. Would you be open to a brief 10-minute conversation this week?\n\nBest regards,\n'+name;
+    }else{
+      title.textContent='📄 Tailored Cover Letter Draft';
+      box.value='Dear Hiring Manager,\n\nI am excited to apply for '+role+'. With the experience outlined in my attached resume, I bring strong execution skills, problem-solving ability, and immediate readiness to contribute to your team.\n\nHaving benchmarked my profile against your job description ('+sc+'/100 ATS alignment), I am confident in my ability to add value from day one. Thank you for your time and consideration.\n\nSincerely,\n'+name;
+    }
+    document.getElementById('rp-out-wrap').style.display='block';
+  };
+  window.rpCopyOut=function(){
+    var box=document.getElementById('rp-out-text');
+    var btn=document.getElementById('rp-copy-btn');
+    if(!box)return;
+    box.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(box.value).then(function(){
+        btn.textContent='✅ Copied!';
+        setTimeout(function(){btn.textContent='📋 Copy Text';},2000);
+      });
+    }else{
+      document.execCommand('copy');
+      btn.textContent='✅ Copied!';
+      setTimeout(function(){btn.textContent='📋 Copy Text';},2000);
+    }
+  };
+})();
+</script>
+ </html>

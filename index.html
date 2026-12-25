@@ -54,8 +54,11 @@ main>section{animation:fi .3s}.star{font-size:30px;line-height:1;padding:2px 4px
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>@media print{:root{padding:0!important}html,body{background:#fff!important;padding:0!important}header,nav,footer,aside,#mod,#toast,button,.card,.grid>div:first-child{display:none!important}body::before{display:none}body *{visibility:visible!important}.grid{display:block!important}main{padding:0!important;max-width:none!important}.sheet{position:static!important;margin:0!important;width:210mm!important;max-width:none!important;box-shadow:none!important;font-size:11pt!important;padding:12mm!important;min-height:0!important;border-radius:0!important}.sheet .d{margin:0 0 .6em!important}}</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script></head><body>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script> <meta name="description" content="Free client-side ATS Resume Checker, 6-Second Recruiter Simulator, and Live A4 PDF Builder.">
+<link rel="manifest" href="/manifest.json">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>
+ </head><body>
 <header><div class="row"><b class="logo">Resume<span>Pulse</span> AI</b><i class="pro">Pro</i><span class="sp"></span>
 <select id="lang" aria-label="Language"><option value="Auto-Detect">Auto-Detect<option value="English" selected>English<option value="Hindi">Hindi (हिन्दी)<option value="Spanish">Spanish (Español)<option value="French">French (Français)<option value="German">German (Deutsch)</select>
 <button data-a="theme" aria-label="Dark/Light">🌓</button><button data-a="login" id="lg">👤 Demo</button><button class="blue" data-a="pdf">PDF</button></div>
